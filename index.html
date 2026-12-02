@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="theme.css">
 </head>
 <body data-page="home">
-<div id="splash" role="dialog" aria-label="Welcome to Hula-Lawigan" hidden><img class="s-bg s-l" src="logo.png" alt=""><img class="s-bg s-r" src="logo.png" alt=""><div class="s-core"><img class="s-sun" src="logo.png" alt="Hula-Lawigan sun logo" width="256" height="256"><h1>HULA-LAWIGAN</h1><p class="s-tag">Guess the province. Learn the country.</p><button id="enter" type="button">Enter</button></div></div>
+<div id="splash" role="dialog" aria-label="Welcome to Hula-Lawigan" hidden><img class="s-bg s-l" src="logo.png" alt=""><img class="s-bg s-r" src="logo.png" alt=""><div class="s-core"><img class="s-sun" src="logo.png" alt="Hula-Lawigan sun logo" width="256" height="256"><h1>HULA-LAWIGAN</h1><p class="s-tag">Guess the province. Learn the country.</p><button id="enter" type="button">Enter</button></div><div class="s-ticker" aria-hidden="true"><div class="s-track" id="sTrack"></div></div></div>
 <script>(function(){var s=document.getElementById("splash"),seen=0;try{seen=sessionStorage.getItem("hl-splash")}catch(e){}if(seen)return;s.hidden=false;document.body.style.overflow="hidden";var b=document.getElementById("enter");b.focus();b.onclick=function(){try{sessionStorage.setItem("hl-splash","1")}catch(e){}s.classList.add("out");document.body.style.overflow="";setTimeout(function(){s.remove()},650)}})();</script>
 <a class="skip" href="#main">Skip to content</a>
 <header id="site-header"></header>
@@ -63,27 +63,6 @@
     </div>
   </section>
 
-  <section id="modes" class="band-white" style="border-bottom:0">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">Game modes</span>
-        <h2>Choose how to test <span class="mark">your knowledge.</span></h2>
-        <p>Timed rounds of ten questions, a one-minute classification exercise and a daily challenge shared by all players. Every answer is followed by an explanation.</p>
-      </div>
-      <div class="mode-grid">
-        <a class="sticker mode-card c-coral" id="homeSeal" href="play.html#seal-spotter"><div class="top"></div><div class="body"><h3>Picture Identification</h3><p>Identify the province shown in a circular image. Trivia is offered only as an optional hint.</p><span class="meta" id="homeSealMeta">10 questions · 30 seconds each · hints available</span><span class="go" id="homeSealGo">Begin →</span></div></a>
-        <a class="sticker mode-card c-sun" href="play.html#capital-quest"><div class="top"></div><div class="body"><h3>Capitals</h3><p>Name the capital of each province.</p><span class="meta">10 questions · 15 seconds each</span><span class="go">Begin →</span></div></a>
-        <a class="sticker mode-card c-ink" href="play.html#region-rush"><div class="top"></div><div class="body"><h3>Regions</h3><p>Match each province to its administrative region.</p><span class="meta">10 questions · 18 seconds each</span><span class="go">Begin →</span></div></a>
-        <a class="sticker mode-card c-teal" href="play.html#clue-detective"><div class="top"></div><div class="body"><h3>Heritage Clues</h3><p>Identify a province from a description of its geography or heritage.</p><span class="meta">10 questions · 25 seconds each</span><span class="go">Begin →</span></div></a>
-        <a class="sticker mode-card c-leaf" href="play.html#island-sprint"><div class="top"></div><div class="body"><h3>Island Groups</h3><p>Classify provinces as Luzon, Visayas or Mindanao against the clock.</p><span class="meta">60 seconds · as many as possible</span><span class="go">Begin →</span></div></a>
-        <a class="sticker mode-card c-teal" href="play.html#odd-one-out"><div class="top"></div><div class="body"><h3>Odd One Out</h3><p>Spot the province that does not belong to a region or island group.</p><span class="meta">10 questions · 18 seconds each</span><span class="go">Begin →</span></div></a>
-        <a class="sticker mode-card c-ink" href="play.html#geo-facts"><div class="top"></div><div class="body"><h3>Records and Numbers</h3><p>Superlatives, firsts, dates and counts: the largest, the northernmost, the newest.</p><span class="meta">10 questions · 20 seconds each</span><span class="go">Begin →</span></div></a>
-        <a class="sticker mode-card c-leaf" href="play.html#true-false"><div class="top"></div><div class="body"><h3>True or False</h3><p>Twelve quick statements about capitals and regions. Decide whether each is true.</p><span class="meta">12 questions · 10 seconds each</span><span class="go">Begin →</span></div></a>
-        <a class="sticker mode-card c-sun" href="play.html#mixed-bag"><div class="top"></div><div class="body"><h3>Mixed Challenge</h3><p>A varied set of twenty questions drawn from every question type.</p><span class="meta">20 questions · 20 seconds each</span><span class="go">Begin →</span></div></a>
-        <a class="sticker mode-card c-coral" href="play.html#daily-dare"><div class="top"></div><div class="body"><h3>Daily Challenge</h3><p>Ten picture questions, identical for every player each day.</p><span class="meta">10 questions · new each day</span><span class="go">Begin →</span></div></a>
-      </div>
-    </div>
-  </section>
 
   <section class="fact-band">
     <div class="wrap grid">
@@ -119,23 +98,6 @@
     <div class="veh jeep" data-drive="1" data-obj="jeepney"></div>
   </section>
 
-  <section class="devs" id="developers">
-    <div class="wrap devs-grid">
-      <div class="devs-side">
-        <span class="eyebrow">The team</span>
-        <h2>Built by <span class="mark">six developers.</span></h2>
-        <p>The people behind Hula-Lawigan, who designed, wrote and tested the game.</p>
-      </div>
-      <div class="devs-list">
-        <article class="dev"><span class="dev-no">01</span><div class="dev-av" aria-hidden="true">1</div><h3>Ashley Jae E. Abong</h3><p>Role / title</p></article>
-        <article class="dev"><span class="dev-no">02</span><div class="dev-av" aria-hidden="true">2</div><h3>Jillian Kaycel A. Moriente</h3><p>Role / title</p></article>
-        <article class="dev"><span class="dev-no">03</span><div class="dev-av" aria-hidden="true">3</div><h3>Bianca Kathlene T. Leysico</h3><p>Role / title</p></article>
-        <article class="dev"><span class="dev-no">04</span><div class="dev-av" aria-hidden="true">4</div><h3>Bryan James D. Leysico</h3><p>Role / title</p></article>
-        <article class="dev"><span class="dev-no">05</span><div class="dev-av" aria-hidden="true">5</div><h3>Viccen Khalyx L. Rosel</h3><p>Role / title</p></article>
-        <article class="dev"><span class="dev-no">06</span><div class="dev-av" aria-hidden="true">6</div><h3>Jhon Zedrick S. Quinto</h3><p>Role / title</p></article>
-      </div>
-    </div>
-  </section>
 
   <section class="cta-band">
     <div class="wrap">
@@ -160,5 +122,6 @@
 <script src="home.js"></script>
 <script src="objects.js"></script>
 <script src="fx.js"></script>
+<script>(function(){var t=document.getElementById("sTrack");if(!t||!window.HL)return;var s=window.HL.P.map(function(p){return p.n}).join("  \u25C6  ")+"  \u25C6  ";t.innerHTML="<span>"+s+"</span><span>"+s+"</span>";})();</script>
 </body>
 </html>
