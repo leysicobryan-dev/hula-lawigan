@@ -166,3 +166,15 @@ a { color: var(--blue); }
 .s-track { display: flex; width: max-content; animation: tickerR 260s linear infinite; }
 .s-track span { white-space: pre; flex: none; font: 800 .95rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--sun); }
 @keyframes tickerR { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+
+/* vintage painted look: warm tint, painted texture and soft shadow on illustrations */
+.page-deco svg, .hero-parol svg, .rs-parols svg, .rs-obj svg, .vint svg { filter: url(#paint) sepia(.2) saturate(1.1) drop-shadow(3px 6px 4px rgba(60, 30, 0, .35)); }
+.veh { will-change: transform; }
+.veh svg { filter: sepia(.22) saturate(1.05) drop-shadow(2px 5px 3px rgba(60, 30, 0, .3)); }
+.page-deco [data-obj="belltower"] { width: 105px; } .page-deco [data-obj="lantern"] { width: 82px; } .page-deco [data-obj="watch"] { width: 100px; }
+.page-deco [data-obj="books"] { width: 170px; } .page-deco [data-obj="quill"] { width: 130px; } .page-deco [data-obj="capiz"] { width: 110px; } .page-deco [data-obj="salakot"] { width: 170px; }
+.page-deco [data-obj="belltower"], .page-deco [data-obj="books"], .page-deco [data-obj="capiz"], .page-deco [data-obj="salakot"], .page-deco [data-obj="quill"] { animation: none; }
+.vint { position: absolute; right: 4%; bottom: 0; display: flex; align-items: flex-end; gap: 10px; pointer-events: none; z-index: 1; }
+.vint [data-obj="belltower"] { width: 120px; } .vint [data-obj="lantern"] { width: 74px; } .vint [data-obj="books"] { width: 150px; }
+.cta-band .wrap { position: relative; z-index: 2; }
+@media (max-width: 900px) { .vint { display: none; } }
