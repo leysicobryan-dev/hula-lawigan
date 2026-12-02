@@ -9,7 +9,7 @@
     if (r.error) return note("The ranking could not be loaded. " + esc(r.error.message));
     var rows = r.data || [];
     body.innerHTML = '<div class="sticker cm-card">A week runs from Monday to Sunday (Philippine time). Your weekly total is the sum of your best score in each game mode.</div>' +
-      '<div class="sticker">' + (rows.map(function (x, i) { return '<div class="rk' + (B.nick && x.nickname === B.nick ? " me" : "") + '"><b>' + (i + 1) + "</b><span>" + esc(x.nickname) + " <small>(" + x.modes + (x.modes == 1 ? " mode" : " modes") + ")</small></span><span>" + x.total + "</span></div>"; }).join("") || '<div class="cm-card">No scores yet this week. Play a game to take first place.</div>') + "</div>" +
+      '<div class="sticker">' + (rows.map(function (x, i) { return '<div class="rk' + (B.user && x.user_id === B.user.id ? " me" : "") + '"><b>' + (i + 1) + '</b><a href="profile.html?id=' + esc(x.user_id) + '" style="display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none">' + B.avatarHTML(x.avatar, 32) + "<span>" + esc(x.nickname) + " <small>(" + x.modes + (x.modes == 1 ? " mode" : " modes") + ")</small></span></a><span>" + x.total + "</span></div>"; }).join("") || '<div class="cm-card">No scores yet this week. Play a game to take first place.</div>') + "</div>" +
       (B.user ? "" : '<p><a class="btn btn-small" href="login.html">Log in to enter the ranking</a></p>');
   }
   async function posts(t) {
@@ -27,12 +27,12 @@
       var r = await B.client.from("posts").insert(row);
       if (r.error) { btn.disabled = false; var m = document.getElementById("pm"); m.className = "acc-msg err"; m.textContent = "Could not post: " + r.error.message; } else posts(t);
     };
-    var q = await B.client.from("posts").select("id,user_id,title,body,province,rating,created_at,profiles(nickname)").eq("kind", t).order("created_at", { ascending: false }).limit(50);
+    var q = await B.client.from("posts").select("id,user_id,title,body,province,rating,created_at,profiles(nickname,avatar)").eq("kind", t).order("created_at", { ascending: false }).limit(50);
     var pl = document.getElementById("pl");
     if (q.error) return (pl.textContent = "Posts could not be loaded.");
     pl.innerHTML = q.data.map(function (p) {
-      var nm = p.profiles && p.profiles.nickname;
-      return '<article class="sticker cm-card"><h3>' + esc(p.title) + "</h3><small>" + (p.rating ? '<span class="stars">' + "★".repeat(p.rating) + "☆".repeat(5 - p.rating) + "</span> · " : "") + esc(nm || "Player") + (p.province ? " · " + esc(p.province) : "") + " · " + new Date(p.created_at).toLocaleDateString() + "</small><p>" + esc(p.body) + "</p>" +
+      var nm = p.profiles && p.profiles.nickname, av = p.profiles && p.profiles.avatar;
+      return '<article class="sticker cm-card"><h3>' + esc(p.title) + "</h3><small>" + (p.rating ? '<span class="stars">' + "★".repeat(p.rating) + "☆".repeat(5 - p.rating) + "</span> · " : "") + B.avatarHTML(av, 22) + " " + (p.user_id ? '<a href="profile.html?id=' + esc(p.user_id) + '">' : "") + esc(nm || "Player") + (p.user_id ? "</a>" : "") + (p.province ? " · " + esc(p.province) : "") + " · " + new Date(p.created_at).toLocaleDateString() + "</small><p>" + esc(p.body) + "</p>" +
         (B.user && p.user_id === B.user.id ? '<button class="btn btn-small btn-ghost" data-del="' + p.id + '" type="button">Delete</button>' : "") + "</article>";
     }).join("") || '<div class="sticker cm-card">Nothing here yet. Be the first to post.</div>';
     [].forEach.call(pl.querySelectorAll("[data-del]"), function (b) { b.onclick = async function () { await B.client.from("posts").delete().eq("id", b.getAttribute("data-del")); posts(t); }; });

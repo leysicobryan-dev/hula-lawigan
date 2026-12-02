@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile · Hula-Lawigan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.acc-card{max-width:520px;margin:0 auto;padding:28px}.acc-card form{display:grid;gap:14px}.acc-card .field input{width:100%;box-sizing:border-box}
+.acc-msg{margin:12px 0 0;font-weight:600}.acc-msg.err{color:#b3202f}.acc-msg.ok{color:#1d6b3a}.link-row{margin-top:14px;font-size:.95rem}
+.cm-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 22px}.cm-card{padding:18px;margin:14px 0}.cm-card h3{margin:0 0 4px}.cm-card small{opacity:.75}
+.cm-card p{white-space:pre-wrap;margin:8px 0}.cm-form{display:grid;gap:12px}.cm-form input,.cm-form textarea,.cm-form select{font:inherit;padding:10px;border:2px solid #0b2447;border-radius:8px;width:100%;box-sizing:border-box}
+.rk{display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:center;padding:12px 16px;border-bottom:1px solid #d5dbe8}.rk.me{background:#fff6c9;font-weight:700}.rk b{font-size:1.3rem}.stars{color:#c98f00;letter-spacing:2px}
+.pf-head{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.pf-head h2{margin:0}.pf-sw{display:flex;gap:8px;flex-wrap:wrap}.pf-sw button{border:3px solid transparent;border-radius:50%;padding:0;cursor:pointer;background:none}.pf-sw button[aria-pressed=true]{border-color:#f4c430}
+.pf-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.pf-stats div{background:#f6f8fc;border-radius:10px;padding:12px}.pf-stats b{display:block;font-size:1.5rem}
+.badge{display:inline-block;margin:4px 6px 4px 0;padding:6px 12px;border-radius:999px;background:#fff6c9;border:2px solid #f4c430;font-weight:700;font-size:.9rem}.mt{width:100%;border-collapse:collapse}.mt td{padding:6px 4px;border-bottom:1px solid #d5dbe8}.mt td:last-child{text-align:right;font-weight:700}
+</style>
+</head>
+<body data-page="profile">
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-header"></header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="page-head"><span class="eyebrow">Profile</span><h1>Player <span class="mark">profile.</span></h1></div>
+    <div id="pcard" aria-live="polite"><div class="sticker cm-card">Loading…</div></div>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script src="site.js"></script>
+<script src="auth.js"></script>
+<script src="profile.js"></script>
+<script src="objects.js"></script>
+<script src="fx.js"></script>
+</body>
+</html>

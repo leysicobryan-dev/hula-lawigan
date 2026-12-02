@@ -2,18 +2,30 @@
 (function () {
   var cfg = window.HL_CONFIG || {};
   var off = !(window.supabase && cfg.url && cfg.key && /^https:\/\//.test(cfg.url) && cfg.url.indexOf("YOUR-") < 0);
-  var B = window.HLB = { off: off, client: null, user: null, nick: "" };
+  var B = window.HLB = { off: off, client: null, user: null, nick: "", avatar: "navy" };
+  var COLORS = { navy: "#0b2447", red: "#d7263d", blue: "#1a4fa0", teal: "#1f8a8a", green: "#2f7d4f", purple: "#6a3fb5", coral: "#e0603a", black: "#1b1f2a" };
+  B.COLORS = COLORS;
+  B.avatarHTML = function (key, size) {
+    size = size || 40;
+    return '<span class="av" style="width:' + size + "px;height:" + size + "px;background:" + (COLORS[key] || COLORS.navy) + '"><img src="logo.png" alt="" width="' + size + '" height="' + size + '"></span>';
+  };
+  try {
+    var st = document.createElement("style");
+    st.textContent = ".av{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;overflow:hidden;flex:none;vertical-align:middle}.av img{width:78%;height:78%;object-fit:contain}";
+    document.head.appendChild(st);
+  } catch (e) {}
   function chip() {
     var nav = document.querySelector(".nav"); if (!nav || off) return;
     var a = document.getElementById("acct");
     if (!a) { a = document.createElement("a"); a.id = "acct"; a.href = "login.html"; nav.appendChild(a); }
+    a.href = B.user ? "profile.html" : "login.html";
     a.textContent = B.user ? (B.nick || "Account") : "Log in";
-    if (location.pathname.slice(-10) === "login.html") a.setAttribute("aria-current", "page");
+    if (/(login|profile)\.html$/.test(location.pathname)) a.setAttribute("aria-current", "page");
   }
   async function loadNick() {
     B.nick = ""; if (!B.user) return;
-    var r = await B.client.from("profiles").select("nickname").eq("id", B.user.id).maybeSingle();
-    if (r.data) B.nick = r.data.nickname;
+    var r = await B.client.from("profiles").select("nickname,avatar").eq("id", B.user.id).maybeSingle();
+    if (r.data) { B.nick = r.data.nickname; B.avatar = r.data.avatar || "navy"; }
   }
   B.ready = (async function () {
     if (off) return;
