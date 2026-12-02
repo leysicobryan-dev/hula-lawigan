@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Provincial Directory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="provinces">
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-header"></header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="page-head">
+      <div class="page-deco" aria-hidden="true"><div data-obj="carabao"></div></div>
+      <span class="eyebrow">Provincial directory</span>
+      <h1>The 82 provinces of <span class="mark">the Philippines.</span></h1>
+      <p>Each entry lists the capital, administrative region and distinguishing features of a province. Search, filter by island group or region, or enable study mode to test yourself before playing.</p>
+    </div>
+
+    <div class="sticker controls" role="search">
+      <div class="control-row">
+        <div class="field" style="flex:2 1 260px">
+          <label for="q">Search</label>
+          <input id="q" type="search" placeholder="Province, capital or topic, for example Mayon or Vigan" autocomplete="on">
+        </div>
+        <div class="field">
+          <label for="region">Region</label>
+          <select id="region"><option value="">All regions</option></select>
+        </div>
+        <div class="field">
+          <label for="sort">Order</label>
+          <select id="sort">
+            <option value="geo">North to south</option>
+            <option value="az">Alphabetical</option>
+          </select>
+        </div>
+      </div>
+      <div class="control-row">
+        <div class="tabs" id="tabs" role="group" aria-label="Island group">
+          <button class="tab" type="button" data-g="All" aria-pressed="true">All</button>
+          <button class="tab" type="button" data-g="Luzon" aria-pressed="false"><span class="dot luzon"></span>Luzon</button>
+          <button class="tab" type="button" data-g="Visayas" aria-pressed="false"><span class="dot visayas"></span>Visayas</button>
+          <button class="tab" type="button" data-g="Mindanao" aria-pressed="false"><span class="dot mindanao"></span>Mindanao</button>
+        </div>
+        <label class="switch"><input type="checkbox" id="flash"> Study mode (hide details)</label>
+        <button class="btn btn-small btn-ghost" type="button" id="surprise">Random province</button>
+        <span class="count" id="count" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <div class="sticker empty" id="empty" hidden>No province matches the current search. Clear a filter or use a different term.</div>
+  </div>
+
+  <section class="cta-band" style="margin-top:64px">
+    <div class="wrap">
+      <h2>Ready to test your knowledge?</h2>
+      <p>The Heritage Clues mode turns these entries into questions. Any question answered incorrectly links back to its entry here.</p>
+      <div class="cta-row"><a class="btn" href="play.html#clue-detective">Play Heritage Clues</a><a class="btn btn-ghost" href="play.html">All game modes</a></div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/site.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/provinces.js"></script>
+<script src="js/objects.js"></script>
+<script src="js/fx.js"></script>
+</body>
+</html>

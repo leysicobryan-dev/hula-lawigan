@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Community · Hula-Lawigan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.acc-card{max-width:520px;margin:0 auto;padding:28px}.acc-card form{display:grid;gap:14px}.acc-card .field input{width:100%;box-sizing:border-box}
+.acc-msg{margin:12px 0 0;font-weight:600}.acc-msg.err{color:#b3202f}.acc-msg.ok{color:#1d6b3a}.link-row{margin-top:14px;font-size:.95rem}
+.cm-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 22px}.cm-card{padding:18px;margin:14px 0}.cm-card h3{margin:0 0 4px}.cm-card small{opacity:.75}
+.cm-card p{white-space:pre-wrap;margin:8px 0}.cm-form{display:grid;gap:12px}.cm-form input,.cm-form textarea,.cm-form select{font:inherit;padding:10px;border:2px solid #0b2447;border-radius:8px;width:100%;box-sizing:border-box}
+.rk{display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:center;padding:12px 16px;border-bottom:1px solid #d5dbe8}.rk.me{background:#fff6c9;font-weight:700}.rk b{font-size:1.3rem}.stars{color:#c98f00;letter-spacing:2px}
+</style>
+</head>
+<body data-page="community">
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-header"></header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="page-head"><span class="eyebrow">Community</span><h1>Rankings, ideas and <span class="mark">stories.</span></h1>
+    <p>The weekly ranking resets every Monday. Share ideas, review the game and tell stories about the provinces.</p></div>
+    <div class="cm-tabs" id="tabs" role="group" aria-label="Community sections">
+      <button class="btn btn-small" type="button" data-t="rank" aria-pressed="true">Weekly ranking</button>
+      <button class="btn btn-small btn-ghost" type="button" data-t="idea" aria-pressed="false">Ideas</button>
+      <button class="btn btn-small btn-ghost" type="button" data-t="review" aria-pressed="false">Reviews</button>
+      <button class="btn btn-small btn-ghost" type="button" data-t="story" aria-pressed="false">Stories</button>
+    </div>
+    <div id="cbody" aria-live="polite"></div>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/site.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/community.js"></script>
+<script src="js/objects.js"></script>
+<script src="js/fx.js"></script>
+</body>
+</html>

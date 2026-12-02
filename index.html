@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hula-Lawigan</title>
+<meta name="description" content="An educational game on the 82 provinces of the Philippines: seals, capitals, regions and cultural heritage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/splash.css">
+</head>
+<body data-page="home">
+<div id="splash" role="dialog" aria-label="Welcome to Hula-Lawigan" hidden><img class="s-bg s-l" src="img/logo.png" alt=""><img class="s-bg s-r" src="img/logo.png" alt=""><div class="s-core"><img class="s-sun" src="img/logo.png" alt="Hula-Lawigan sun logo" width="256" height="256"><h1>HULA-LAWIGAN</h1><p class="s-tag">Guess the province. Learn the country.</p><button id="enter" type="button">Enter</button></div></div>
+<script>(function(){var s=document.getElementById("splash"),seen=0;try{seen=sessionStorage.getItem("hl-splash")}catch(e){}if(seen)return;s.hidden=false;document.body.style.overflow="hidden";var b=document.getElementById("enter");b.focus();b.onclick=function(){try{sessionStorage.setItem("hl-splash","1")}catch(e){}s.classList.add("out");document.body.style.overflow="";setTimeout(function(){s.remove()},650)}})();</script>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-header"></header>
+
+<main id="main">
+  <section class="stage" id="stage" style="padding:0" aria-label="Scenery from the provinces">
+    <div class="scenes" id="scenes" data-parallax="0.25" data-parallax-max="90"></div>
+    <div class="deco hero-parol" data-obj="parol" aria-hidden="true"></div>
+    <div class="wrap stage-inner">
+      <div class="hero-panel">
+        <span class="eyebrow" id="heroEyebrow">82 provinces · 17 regions </span>
+        <h1>Know the <span class="mark">provinces</span> of the Philippines.</h1>
+        <p class="lede" id="lede">Hula-Lawigan is an educational game on the country's 82 provinces, their capitals, administrative regions and cultural heritage.</p>
+        <div class="cta-row">
+          <a class="btn btn-gold" href="play.html">Begin the game</a>
+          <a class="btn btn-outline" href="provinces.html">Consult the directory</a>
+        </div>
+      </div>
+      <div class="stage-ui">
+        <a class="cap" id="cap" href="provinces.html"><span class="cap-label">Pictured</span><strong id="capProv"></strong><span id="capPlace"></span></a>
+        <div class="dots" id="dots" role="group" aria-label="Choose a scene"></div>
+        <button class="btn btn-small btn-ghost" id="pause" type="button" aria-pressed="false">Pause</button>
+      </div>
+    </div>
+    <div class="banig" aria-hidden="true"></div>
+  </section>
+
+  <section class="figures" aria-label="The archipelago in figures">
+    <div class="wrap"><div class="stats" id="stats"></div></div>
+  </section>
+
+  <section id="warmup">
+    <div class="wrap warm-grid">
+      <div class="sec-head" style="margin:0">
+        <span class="eyebrow">Sample questions</span>
+        <h2>See how the game <span class="mark">works.</span></h2>
+        <p>Answer three questions drawn from the directory. Each answer is followed by a short explanation. No registration is required.</p>
+      </div>
+      <div class="sticker try-card" id="try" aria-labelledby="tryTitle">
+        <div class="try-meta"><span id="tryTitle">Question <span id="tryNum">1</span> of 3</span><span>Score: <span id="tryScore">0</span></span></div>
+        <div class="try-seal" id="trySeal" hidden><img id="trySealImg" alt="A provincial seal with the province name hidden" width="150" height="150"></div>
+        <p class="clue" id="tryClue"></p>
+        <div class="options" id="tryOpts"></div>
+        <div class="try-result" id="tryResult" role="status" aria-live="polite"></div>
+        <button class="btn btn-small" id="tryNext" hidden>Next question</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="modes" class="band-white" style="border-bottom:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Game modes</span>
+        <h2>Choose how to test <span class="mark">your knowledge.</span></h2>
+        <p>Timed rounds of ten questions, a one-minute classification exercise and a daily challenge shared by all players. Every answer is followed by an explanation.</p>
+      </div>
+      <div class="mode-grid">
+        <a class="sticker mode-card c-coral" id="homeSeal" href="play.html#seal-spotter"><div class="top"></div><div class="body"><h3>Picture Identification</h3><p>Identify the province shown in a circular image. Trivia is offered only as an optional hint.</p><span class="meta" id="homeSealMeta">10 questions · 30 seconds each · hints available</span><span class="go" id="homeSealGo">Begin →</span></div></a>
+        <a class="sticker mode-card c-sun" href="play.html#capital-quest"><div class="top"></div><div class="body"><h3>Capitals</h3><p>Name the capital of each province.</p><span class="meta">10 questions · 15 seconds each</span><span class="go">Begin →</span></div></a>
+        <a class="sticker mode-card c-ink" href="play.html#region-rush"><div class="top"></div><div class="body"><h3>Regions</h3><p>Match each province to its administrative region.</p><span class="meta">10 questions · 18 seconds each</span><span class="go">Begin →</span></div></a>
+        <a class="sticker mode-card c-teal" href="play.html#clue-detective"><div class="top"></div><div class="body"><h3>Heritage Clues</h3><p>Identify a province from a description of its geography or heritage.</p><span class="meta">10 questions · 25 seconds each</span><span class="go">Begin →</span></div></a>
+        <a class="sticker mode-card c-leaf" href="play.html#island-sprint"><div class="top"></div><div class="body"><h3>Island Groups</h3><p>Classify provinces as Luzon, Visayas or Mindanao against the clock.</p><span class="meta">60 seconds · as many as possible</span><span class="go">Begin →</span></div></a>
+        <a class="sticker mode-card c-teal" href="play.html#odd-one-out"><div class="top"></div><div class="body"><h3>Odd One Out</h3><p>Spot the province that does not belong to a region or island group.</p><span class="meta">10 questions · 18 seconds each</span><span class="go">Begin →</span></div></a>
+        <a class="sticker mode-card c-ink" href="play.html#geo-facts"><div class="top"></div><div class="body"><h3>Records and Numbers</h3><p>Superlatives, firsts, dates and counts: the largest, the northernmost, the newest.</p><span class="meta">10 questions · 20 seconds each</span><span class="go">Begin →</span></div></a>
+        <a class="sticker mode-card c-leaf" href="play.html#true-false"><div class="top"></div><div class="body"><h3>True or False</h3><p>Twelve quick statements about capitals and regions. Decide whether each is true.</p><span class="meta">12 questions · 10 seconds each</span><span class="go">Begin →</span></div></a>
+        <a class="sticker mode-card c-sun" href="play.html#mixed-bag"><div class="top"></div><div class="body"><h3>Mixed Challenge</h3><p>A varied set of twenty questions drawn from every question type.</p><span class="meta">20 questions · 20 seconds each</span><span class="go">Begin →</span></div></a>
+        <a class="sticker mode-card c-coral" href="play.html#daily-dare"><div class="top"></div><div class="body"><h3>Daily Challenge</h3><p>Ten picture questions, identical for every player each day.</p><span class="meta">10 questions · new each day</span><span class="go">Begin →</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="fact-band">
+    <div class="wrap grid">
+      <div>
+        <span class="eyebrow">From the directory</span>
+        <p class="fact-text" id="factText"></p>
+        <p class="fact-from" id="factFrom"></p>
+      </div>
+      <button class="btn" id="factBtn" type="button">Show another entry</button>
+    </div>
+  </section>
+
+  <section id="postcards-section">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Landscapes</span>
+        <h2>Scenes from across <span class="mark">the archipelago.</span></h2>
+        <p>Illustrated views of six provinces. Select a scene to read the directory entry for its province.</p>
+      </div>
+      <div class="postcards" id="postcards"></div>
+    </div>
+  </section>
+
+  <section class="road-scene" aria-hidden="true" style="padding:0">
+    <div class="rs-sky"></div>
+    <div class="rs-garland" data-obj="sampaguita"></div>
+    <div class="rs-parols"><div data-obj="parol"></div><div data-obj="parol"></div><div data-obj="parol"></div></div>
+    <div class="rs-ground"></div>
+    <div class="rs-road"><div class="rs-line"></div></div>
+    <div class="rs-obj carabao" data-obj="carabao"></div>
+    <div class="rs-obj sorbetes" data-obj="sorbetes"></div>
+    <div class="veh trike" data-drive="-1" data-obj="tricycle"></div>
+    <div class="veh jeep" data-drive="1" data-obj="jeepney"></div>
+  </section>
+
+  <section class="devs" id="developers">
+    <div class="wrap devs-grid">
+      <div class="devs-side">
+        <span class="eyebrow">The team</span>
+        <h2>Built by <span class="mark">six developers.</span></h2>
+        <p>The people behind Hula-Lawigan, who designed, wrote and tested the game.</p>
+      </div>
+      <div class="devs-list">
+        <article class="dev"><span class="dev-no">01</span><div class="dev-av" aria-hidden="true">1</div><h3>Ashley Jae E. Abong</h3><p>Role / title</p></article>
+        <article class="dev"><span class="dev-no">02</span><div class="dev-av" aria-hidden="true">2</div><h3>Jillian Kaycel A. Moriente</h3><p>Role / title</p></article>
+        <article class="dev"><span class="dev-no">03</span><div class="dev-av" aria-hidden="true">3</div><h3>Bianca Kathlene T. Leysico</h3><p>Role / title</p></article>
+        <article class="dev"><span class="dev-no">04</span><div class="dev-av" aria-hidden="true">4</div><h3>Bryan James D. Leysico</h3><p>Role / title</p></article>
+        <article class="dev"><span class="dev-no">05</span><div class="dev-av" aria-hidden="true">5</div><h3>Viccen Khalyx L. Rosel</h3><p>Role / title</p></article>
+        <article class="dev"><span class="dev-no">06</span><div class="dev-av" aria-hidden="true">6</div><h3>Jhon Zedrick S. Quinto</h3><p>Role / title</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap">
+      <h2>Study the directory, then test what you have learned.</h2>
+      <p>The directory lists the capital, region and distinguishing features of every province. The game turns that knowledge into practice.</p>
+      <div class="cta-row">
+        <a class="btn" href="play.html">Begin the game</a>
+        <a class="btn btn-ghost" href="provinces.html">Open the directory</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/site.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/home.js"></script>
+<script src="js/objects.js"></script>
+<script src="js/fx.js"></script>
+</body>
+</html>

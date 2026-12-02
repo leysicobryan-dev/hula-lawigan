@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Hula-Lawigan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="play">
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-header"></header>
+
+<main id="main">
+  <!-- Mode menu -->
+  <section id="menu" style="padding-top:0">
+    <div class="wrap">
+      <div class="page-head">
+        <div class="page-deco" aria-hidden="true" data-parallax="-0.08" data-parallax-max="40"><div data-obj="halohalo"></div></div>
+        <span class="eyebrow">Game modes</span>
+        <h1>Select a <span class="mark">game mode.</span></h1>
+        <p>Identify each province from the circular image. Trivia appears only when you request a hint, and each hint reduces the points available for that question.</p>
+      </div>
+      <div class="menu-tools">
+        <button class="btn btn-small btn-ghost" id="soundBtn" type="button" aria-pressed="true">Sound: on</button>
+      </div>
+      <div class="mode-grid" id="modes"></div>
+      <h2 class="sub-head">Trivia practice</h2>
+      <p class="sub-note">Question-and-answer modes without a picture. Useful for revising capitals, regions and heritage.</p>
+      <div class="mode-grid" id="modes2"></div>
+    </div>
+  </section>
+
+  <!-- Game stage -->
+  <section id="stage" style="padding-top:0" hidden>
+    <div class="wrap">
+      <div class="hud" aria-label="Game status">
+        <div class="hud-block"><span class="hud-label" id="modeName">Mode</span><span id="progress">Question 1 of 10</span></div>
+        <div class="hud-block"><span class="hud-label">Score</span><span id="score">0</span></div>
+        <div class="hud-block" id="streakBlock"><span class="hud-label">Streak</span><span id="streak">0</span></div>
+        <div class="hud-block"><span class="hud-label">Time</span><span id="timeText">15s</span></div>
+      </div>
+      <div class="timer" aria-hidden="true"><div id="bar"></div></div>
+
+      <div class="sticker qcard" id="qcard">
+        <p class="kicker" id="kicker">Capital</p>
+        <div class="circle-stage" id="sealWrap" hidden>
+          <div class="circle" id="circle"></div>
+          <p class="ph-note" id="phNote" hidden>Placeholder image. The province's picture will appear here once added.</p>
+        </div>
+        <h2 id="prompt"></h2>
+        <ol class="hints" id="hints" aria-live="polite"></ol>
+        <div class="options two" id="options"></div>
+        <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+        <div class="q-actions">
+          <button class="btn btn-gold btn-small" id="hint" type="button" hidden>Show a hint</button>
+          <button class="btn btn-ghost btn-small" id="fifty" type="button">Remove two options (2 left)</button>
+          <button class="btn" id="next" type="button" hidden>Next question</button>
+          <span class="spacer"></span>
+          <button class="link-btn" id="quit" type="button">Quit to menu</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section id="results" style="padding-top:0" hidden>
+    <div class="wrap">
+      <div class="sticker results-card">
+        <div>
+          <span class="eyebrow" id="resMode">Round complete</span>
+          <p class="rank" id="resRank" style="margin-top:16px"></p>
+          <p class="rank-gloss" id="resGloss"></p>
+        </div>
+        <div class="res-stats">
+          <div class="res-stat"><b id="resScore">0</b><span>Score</span></div>
+          <div class="res-stat"><b id="resRight">0</b><span id="resRightLabel">Correct</span></div>
+          <div class="res-stat"><b id="resStreak">0</b><span>Best streak</span></div>
+        </div>
+        <p id="resBest"></p>
+        <div id="missedWrap" hidden>
+          <h3 style="font-size:1.4rem;margin-bottom:12px">Questions to review</h3>
+          <ul class="missed" id="missed"></ul>
+        </div>
+        <div id="shareWrap" hidden>
+          <pre class="share" id="shareText"></pre>
+          <p id="shareNote" style="margin-top:8px;font-weight:700"></p>
+        </div>
+        <div class="cta-row" style="margin-top:0">
+          <button class="btn" id="again" type="button">Play again</button>
+          <button class="btn btn-ghost" id="toMenu" type="button">Choose another mode</button>
+          <button class="btn btn-ghost" id="shareBtn" type="button" hidden>Copy result</button>
+          <a class="btn btn-ghost" href="provinces.html">Consult the directory</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+<footer id="site-footer"></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/site.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/game.js"></script>
+<script src="js/objects.js"></script>
+<script src="js/fx.js"></script>
+</body>
+</html>
