@@ -8,11 +8,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/splash.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="splash.css">
 </head>
 <body data-page="home">
-<div id="splash" role="dialog" aria-label="Welcome to Hula-Lawigan" hidden><img class="s-bg s-l" src="img/logo.png" alt=""><img class="s-bg s-r" src="img/logo.png" alt=""><div class="s-core"><img class="s-sun" src="img/logo.png" alt="Hula-Lawigan sun logo" width="256" height="256"><h1>HULA-LAWIGAN</h1><p class="s-tag">Guess the province. Learn the country.</p><button id="enter" type="button">Enter</button></div></div>
+<div id="splash" role="dialog" aria-label="Welcome to Hula-Lawigan" hidden><img class="s-bg s-l" src="logo.png" alt=""><img class="s-bg s-r" src="logo.png" alt=""><div class="s-core"><img class="s-sun" src="logo.png" alt="Hula-Lawigan sun logo" width="256" height="256"><h1>HULA-LAWIGAN</h1><p class="s-tag">Guess the province. Learn the country.</p><button id="enter" type="button">Enter</button></div></div>
 <script>(function(){var s=document.getElementById("splash"),seen=0;try{seen=sessionStorage.getItem("hl-splash")}catch(e){}if(seen)return;s.hidden=false;document.body.style.overflow="hidden";var b=document.getElementById("enter");b.focus();b.onclick=function(){try{sessionStorage.setItem("hl-splash","1")}catch(e){}s.classList.add("out");document.body.style.overflow="";setTimeout(function(){s.remove()},650)}})();</script>
 <a class="skip" href="#main">Skip to content</a>
 <header id="site-header"></header>
@@ -150,14 +150,14 @@
 
 <footer id="site-footer"></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="js/config.js"></script>
-<script src="js/data.js"></script>
-<script src="js/core.js"></script>
-<script src="js/site.js"></script>
-<script src="js/auth.js"></script>
-<script src="js/scenes.js"></script>
-<script src="js/home.js"></script>
-<script src="js/objects.js"></script>
-<script src="js/fx.js"></script>
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script src="site.js"></script>
+<script src="auth.js"></script>
+<script src="scenes.js"></script>
+<script src="home.js"></script>
+<script src="objects.js"></script>
+<script src="fx.js"></script>
 </body>
 </html>

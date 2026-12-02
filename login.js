@@ -2,7 +2,7 @@
   var B = window.HLB, card = document.getElementById("card"), mode = "in";
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function msg(t, ok) { var m = document.getElementById("m"); if (m) { m.textContent = t; m.className = "acc-msg " + (ok ? "ok" : "err"); } }
-  function off() { card.innerHTML = "<p><strong>Accounts are not set up yet.</strong> Add your Supabase address and key to <code>js/config.js</code>. The README explains how.</p>"; }
+  function off() { card.innerHTML = "<p><strong>Accounts are not set up yet.</strong> Add your Supabase address and key to <code>config.js</code>. The README explains how.</p>"; }
   function account() {
     card.innerHTML = "<h2>Signed in</h2><p>Playing as <strong>" + esc(B.nick || "Player") + "</strong><br>" + esc(B.user.email || "") + '</p><div class="cta-row"><a class="btn" href="play.html">Play</a><a class="btn btn-ghost" href="community.html">Community</a><button class="btn btn-ghost" id="out" type="button">Log out</button></div>';
     document.getElementById("out").onclick = async function () { await B.signOut(); B.user = null; form(); };

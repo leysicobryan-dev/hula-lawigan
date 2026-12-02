@@ -76,13 +76,13 @@
   var sealsReady = null;
   function loadSeals() {
     if (sealsReady) return sealsReady;
-    sealsReady = fetch("seals/manifest.json").then(function (r) { return r.ok ? r.json() : { files: [] }; })
+    sealsReady = fetch("manifest.json").then(function (r) { return r.ok ? r.json() : { files: [] }; })
       .catch(function () { return { files: [] }; })
       .then(function (m) {
         var known = {}; P.forEach(function (p) { known[p.slug] = 1; });
         (m.files || []).forEach(function (f) {
           var slug = String(f).replace(/\.[^.]+$/, "").toLowerCase();
-          if (known[slug]) seals[slug] = "seals/" + f;
+          if (known[slug]) seals[slug] = f;
         });
         return Object.keys(seals).length;
       });

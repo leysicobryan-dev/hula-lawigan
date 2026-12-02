@@ -37,7 +37,7 @@
     }).join("") || '<div class="sticker cm-card">Nothing here yet. Be the first to post.</div>';
     [].forEach.call(pl.querySelectorAll("[data-del]"), function (b) { b.onclick = async function () { await B.client.from("posts").delete().eq("id", b.getAttribute("data-del")); posts(t); }; });
   }
-  function render() { if (B.off) return note("<strong>The community is not set up yet.</strong> Add your Supabase address and key to <code>js/config.js</code>. The README explains how."); tab === "rank" ? rank() : posts(tab); }
+  function render() { if (B.off) return note("<strong>The community is not set up yet.</strong> Add your Supabase address and key to <code>config.js</code>. The README explains how."); tab === "rank" ? rank() : posts(tab); }
   document.getElementById("tabs").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return; tab = b.getAttribute("data-t");
     [].forEach.call(this.children, function (c) { var on = c === b; c.setAttribute("aria-pressed", on); c.classList.toggle("btn-ghost", !on); });

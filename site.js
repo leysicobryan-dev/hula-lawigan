@@ -8,7 +8,7 @@
     ["about.html", "About Us", "about"],
     ["community.html", "Community", "community"]
   ];
-  var mark = '<img class="brand-logo" src="img/logo.png" alt="" width="40" height="40">';
+  var mark = '<img class="brand-logo" src="logo.png" alt="" width="40" height="40">';
 
   var nav = links.map(function (l) {
     var cls = l[2] === "play" ? ' class="nav-cta"' : "";
