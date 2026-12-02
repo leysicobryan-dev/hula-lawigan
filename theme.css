@@ -178,3 +178,6 @@ a { color: var(--blue); }
 .vint [data-obj="belltower"] { width: 120px; } .vint [data-obj="lantern"] { width: 74px; } .vint [data-obj="books"] { width: 150px; }
 .cta-band .wrap { position: relative; z-index: 2; }
 @media (max-width: 900px) { .vint { display: none; } }
+
+/* signed-out visitors on the login page only see the login box */
+.gate-locked .nav a:not(#acct) { display: none; }

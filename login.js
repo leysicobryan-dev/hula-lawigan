@@ -29,7 +29,7 @@
       btn.disabled = false;
       if (r.error) return msg(r.error.message);
       if (up && !r.data.session) return msg("Account created. Check your email to confirm it, then log in.", true);
-      B.user = r.data.user || (r.data.session && r.data.session.user); await B.ready; setTimeout(function () { location.href = "community.html"; }, 300);
+      B.user = r.data.user || (r.data.session && r.data.session.user); await B.ready; setTimeout(function () { var n = (location.search.match(/[?&]next=([^&]+)/) || [])[1] || ""; try { n = decodeURIComponent(n); } catch (e) { n = ""; } location.href = /^[a-z-]+\.html(#[\w-]+)?$/i.test(n) && !/^login/i.test(n) ? n : "index.html"; }, 300);
     };
   }
   B.ready.then(function () {

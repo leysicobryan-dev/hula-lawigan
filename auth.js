@@ -35,9 +35,20 @@
     await loadNick(); chip();
     B.client.auth.onAuthStateChange(function (ev, sess) {
       B.user = sess ? sess.user : null;
+      if (ev === "SIGNED_OUT" && !B.off && PAGE !== "login") location.replace("login.html");
       setTimeout(async function () { await loadNick(); chip(); }, 0);
     });
-  })().catch(function () { B.off = true; });
+  })().catch(function () { B.off = true; }).then(function () { gate(); });
+  var PAGE = document.body.getAttribute("data-page") || "";
+  function release() { document.documentElement.classList.remove("gate-wait"); }
+  /* Everything except the login page needs an account. The welcome screen on a first visit handles it after "Enter". */
+  function gate() {
+    var seen = 0; try { seen = sessionStorage.getItem("hl-splash"); } catch (e) {}
+    var needs = !B.off && !B.user && PAGE !== "login" && !(PAGE === "home" && !seen);
+    if (needs) { var cur = (location.pathname.split("/").pop() || "index.html") + location.hash; location.replace("login.html?next=" + encodeURIComponent(cur)); return; }
+    if (!B.off && !B.user && PAGE === "login") document.body.classList.add("gate-locked");
+    release();
+  }
   B.signUp = function (email, password, nickname) { return B.client.auth.signUp({ email: email, password: password, options: { data: { nickname: nickname } } }); };
   B.signIn = function (email, password) { return B.client.auth.signInWithPassword({ email: email, password: password }); };
   B.signOut = function () { return B.client.auth.signOut(); };

@@ -11,10 +11,11 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="splash.css">
 <link rel="stylesheet" href="theme.css">
+<style>.gate-wait body{visibility:hidden}</style><script>document.documentElement.classList.add("gate-wait");setTimeout(function(){document.documentElement.classList.remove("gate-wait")},6000)</script>
 </head>
 <body data-page="home">
 <div id="splash" role="dialog" aria-label="Welcome to Hula-Lawigan" hidden><img class="s-bg s-l" src="logo.png" alt=""><img class="s-bg s-r" src="logo.png" alt=""><div class="s-core"><img class="s-sun" src="logo.png" alt="Hula-Lawigan sun logo" width="256" height="256"><h1>HULA-LAWIGAN</h1><p class="s-tag">Guess the province. Learn the country.</p><button id="enter" type="button">Enter</button></div><div class="s-ticker" aria-hidden="true"><div class="s-track" id="sTrack"></div></div></div>
-<script>(function(){var s=document.getElementById("splash"),seen=0;try{seen=sessionStorage.getItem("hl-splash")}catch(e){}if(seen)return;s.hidden=false;document.body.style.overflow="hidden";var b=document.getElementById("enter");b.focus();b.onclick=function(){try{sessionStorage.setItem("hl-splash","1")}catch(e){}s.classList.add("out");document.body.style.overflow="";setTimeout(function(){s.remove()},650)}})();</script>
+<script>(function(){var s=document.getElementById("splash"),seen=0;try{seen=sessionStorage.getItem("hl-splash")}catch(e){}if(seen)return;s.hidden=false;document.body.style.overflow="hidden";var b=document.getElementById("enter");b.focus();b.onclick=function(){try{sessionStorage.setItem("hl-splash","1")}catch(e){}s.classList.add("out");document.body.style.overflow="";var go=function(){if(window.HLB&&!HLB.off&&!HLB.user){location.href="login.html?next=index.html"}else{setTimeout(function(){s.remove()},650)}};if(window.HLB&&HLB.ready){HLB.ready.then(function(){setTimeout(go,350)})}else{setTimeout(go,350)}}})();</script>
 <a class="skip" href="#main">Skip to content</a>
 <header id="site-header"></header>
 
@@ -100,7 +101,6 @@
 
 
   <section class="cta-band">
-    <div class="vint vint-cta" aria-hidden="true"><div data-obj="belltower"></div><div data-obj="lantern"></div><div data-obj="books"></div></div>
     <div class="wrap">
       <h2>Study the directory, then test what you have learned.</h2>
       <p>The directory lists the capital, region and distinguishing features of every province. The game turns that knowledge into practice.</p>
