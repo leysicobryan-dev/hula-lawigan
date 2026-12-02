@@ -6,7 +6,7 @@
 <title>Profile · Hula-Lawigan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..900;1,9..144,500..900&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
 .acc-card{max-width:520px;margin:0 auto;padding:28px}.acc-card form{display:grid;gap:14px}.acc-card .field input{width:100%;box-sizing:border-box}
@@ -18,6 +18,7 @@
 .pf-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.pf-stats div{background:#f6f8fc;border-radius:10px;padding:12px}.pf-stats b{display:block;font-size:1.5rem}
 .badge{display:inline-block;margin:4px 6px 4px 0;padding:6px 12px;border-radius:999px;background:#fff6c9;border:2px solid #f4c430;font-weight:700;font-size:.9rem}.mt{width:100%;border-collapse:collapse}.mt td{padding:6px 4px;border-bottom:1px solid #d5dbe8}.mt td:last-child{text-align:right;font-weight:700}
 </style>
+<link rel="stylesheet" href="theme.css">
 </head>
 <body data-page="profile">
 <a class="skip" href="#main">Skip to content</a>
@@ -25,7 +26,8 @@
 
 <main id="main">
   <div class="wrap">
-    <div class="page-head"><span class="eyebrow">Profile</span><h1>Player <span class="mark">profile.</span></h1></div>
+    <div class="page-head">
+      <div class="page-deco" aria-hidden="true"><div data-obj="carabao"></div></div><span class="eyebrow">Profile</span><h1>Player <span class="mark">profile.</span></h1></div>
     <div id="pcard" aria-live="polite"><div class="sticker cm-card">Loading…</div></div>
   </div>
 </main>
