@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manifest maker · Hula-Lawigan</title>
+<style>
+body{font:16px/1.55 system-ui,Arial,sans-serif;background:#fbf3e1;color:#1c2740;margin:0;padding:24px}
+main{max-width:860px;margin:0 auto}h1{margin:0 0 4px}.card{background:#fffdf7;border:2px solid #e6d2a6;border-radius:16px;padding:18px;margin:16px 0}
+#drop{border:3px dashed #0b2447;border-radius:16px;padding:34px;text-align:center;background:#fff;cursor:pointer}#drop.on{background:#fff0bf}
+button,.btn{font:inherit;font-weight:700;padding:10px 20px;border-radius:999px;border:2px solid #0b2447;background:#f4c430;color:#0b2447;cursor:pointer}
+textarea{width:100%;height:240px;font:13px/1.4 ui-monospace,Consolas,monospace;box-sizing:border-box;padding:10px;border:2px solid #e6d2a6;border-radius:10px}
+.ok{color:#17806d;font-weight:700}.bad{color:#b8432a;font-weight:700}ul{margin:6px 0 0;padding-left:20px}small{color:#6a5f52}
+</style></head><body><main>
+<h1>Manifest maker</h1>
+<p>Select all your province pictures. This page writes the <code>manifest.json</code> for you, so you never have to type 82 file names. Nothing is uploaded anywhere: it only reads the file names.</p>
+<div class="card"><div id="drop" tabindex="0" role="button">Click here, or drag your pictures onto this box<br><small>Select the seal files and the background files together (<code>.png .jpg .jpeg .webp .svg</code>)</small></div>
+<input id="pick" type="file" accept="image/*" multiple hidden></div>
+<div id="report" class="card" hidden></div>
+<div id="outcard" class="card" hidden><h2 style="margin-top:0">Your manifest.json</h2>
+<textarea id="out" readonly></textarea><p><button id="copy" type="button">Copy text</button> <button id="dl" type="button">Download manifest.json</button> <span id="msg" class="ok"></span></p></div>
+<script src="data.js"></script><script src="core.js"></script>
+<script>
+(function(){
+  var P=window.HL.P,known={};P.forEach(function(p){known[p.slug]=p.n});
+  var $=function(i){return document.getElementById(i)};
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function slugify(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")}
+  function handle(list){
+    var seals=[],photos=[],bad=[],haveS={},haveP={};
+    [].slice.call(list).forEach(function(f){
+      var m=f.name.match(/^(.*)\.(png|jpe?g|webp|svg)$/i); if(!m){bad.push([f.name,"not a picture file (use png, jpg, webp or svg)"]);return}
+      var base=m[1],isBg=/-bg$/i.test(base),slug=base.replace(/-bg$/i,"");
+      if(known[slug]&&slug===base.replace(/-bg$/i,"")&&f.name===f.name.toLowerCase()||known[slug.toLowerCase()]&&f.name===f.name.toLowerCase()){
+        if(isBg){photos.push(f.name);haveP[slug.toLowerCase()]=1}else{seals.push(f.name);haveS[slug.toLowerCase()]=1}
+      }else{var s=slugify(slug);bad.push([f.name,known[s]?"rename to "+s+(isBg?"-bg":"")+"."+m[2].toLowerCase():"no province matches this name"])}
+    });
+    seals.sort();photos.sort();
+    var noS=P.filter(function(p){return!haveS[p.slug]}),noP=P.filter(function(p){return!haveP[p.slug]});
+    var h='<h2 style="margin-top:0">Check</h2><p><span class="ok">'+seals.length+' seals</span> and <span class="ok">'+photos.length+' background photos</span> recognised.</p>';
+    if(bad.length)h+='<p class="bad">'+bad.length+' file(s) need fixing before they will work:</p><ul>'+bad.map(function(b){return"<li><code>"+esc(b[0])+"</code>: "+esc(b[1])+"</li>"}).join("")+"</ul>";
+    h+='<p>Provinces without a seal yet ('+noS.length+'): <small>'+(noS.length?noS.map(function(p){return esc(p.n)}).join(", "):"none")+'</small></p>';
+    h+='<p>Provinces without a background photo yet ('+noP.length+'): <small>'+(noP.length?noP.map(function(p){return esc(p.n)}).join(", "):"none")+'</small></p>';
+    $("report").innerHTML=h;$("report").hidden=false;
+    $("out").value=JSON.stringify({files:seals,photos:photos},null,2);
+    $("outcard").hidden=false;$("msg").textContent="";
+  }
+  $("drop").onclick=function(){$("pick").click()};
+  $("drop").onkeydown=function(e){if(e.key==="Enter"||e.key===" ")$("pick").click()};
+  $("pick").onchange=function(){handle(this.files)};
+  $("drop").ondragover=function(e){e.preventDefault();this.classList.add("on")};
+  $("drop").ondragleave=function(){this.classList.remove("on")};
+  $("drop").ondrop=function(e){e.preventDefault();this.classList.remove("on");handle(e.dataTransfer.files)};
+  $("copy").onclick=function(){var t=$("out");t.select();try{document.execCommand("copy");$("msg").textContent="Copied."}catch(x){$("msg").textContent="Select the text and press Ctrl+C."}};
+  $("dl").onclick=function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([$("out").value],{type:"application/json"}));a.download="manifest.json";a.click();$("msg").textContent="Downloaded."};
+})();
+</script></main></body></html>

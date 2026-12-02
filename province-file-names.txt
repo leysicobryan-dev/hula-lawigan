@@ -1,0 +1,91 @@
+HULA-LAWIGAN: FILE NAMES FOR EACH PROVINCE
+
+Seal picture ........ <slug>.png        (also .jpg, .webp or .svg)
+Background photo .... <slug>-bg.jpg     (also .png or .webp)
+
+Use these names exactly: lowercase, hyphens instead of spaces.
+
+PROVINCE                   SEAL FILE                  BACKGROUND FILE
+------------------------------------------------------------------------------------
+Ilocos Norte               ilocos-norte.png           ilocos-norte-bg.jpg
+Ilocos Sur                 ilocos-sur.png             ilocos-sur-bg.jpg
+La Union                   la-union.png               la-union-bg.jpg
+Pangasinan                 pangasinan.png             pangasinan-bg.jpg
+Batanes                    batanes.png                batanes-bg.jpg
+Cagayan                    cagayan.png                cagayan-bg.jpg
+Isabela                    isabela.png                isabela-bg.jpg
+Nueva Vizcaya              nueva-vizcaya.png          nueva-vizcaya-bg.jpg
+Quirino                    quirino.png                quirino-bg.jpg
+Aurora                     aurora.png                 aurora-bg.jpg
+Bataan                     bataan.png                 bataan-bg.jpg
+Bulacan                    bulacan.png                bulacan-bg.jpg
+Nueva Ecija                nueva-ecija.png            nueva-ecija-bg.jpg
+Pampanga                   pampanga.png               pampanga-bg.jpg
+Tarlac                     tarlac.png                 tarlac-bg.jpg
+Zambales                   zambales.png               zambales-bg.jpg
+Batangas                   batangas.png               batangas-bg.jpg
+Cavite                     cavite.png                 cavite-bg.jpg
+Laguna                     laguna.png                 laguna-bg.jpg
+Quezon                     quezon.png                 quezon-bg.jpg
+Rizal                      rizal.png                  rizal-bg.jpg
+Marinduque                 marinduque.png             marinduque-bg.jpg
+Occidental Mindoro         occidental-mindoro.png     occidental-mindoro-bg.jpg
+Oriental Mindoro           oriental-mindoro.png       oriental-mindoro-bg.jpg
+Palawan                    palawan.png                palawan-bg.jpg
+Romblon                    romblon.png                romblon-bg.jpg
+Albay                      albay.png                  albay-bg.jpg
+Camarines Norte            camarines-norte.png        camarines-norte-bg.jpg
+Camarines Sur              camarines-sur.png          camarines-sur-bg.jpg
+Catanduanes                catanduanes.png            catanduanes-bg.jpg
+Masbate                    masbate.png                masbate-bg.jpg
+Sorsogon                   sorsogon.png               sorsogon-bg.jpg
+Aklan                      aklan.png                  aklan-bg.jpg
+Antique                    antique.png                antique-bg.jpg
+Capiz                      capiz.png                  capiz-bg.jpg
+Guimaras                   guimaras.png               guimaras-bg.jpg
+Iloilo                     iloilo.png                 iloilo-bg.jpg
+Negros Occidental          negros-occidental.png      negros-occidental-bg.jpg
+Negros Oriental            negros-oriental.png        negros-oriental-bg.jpg
+Siquijor                   siquijor.png               siquijor-bg.jpg
+Bohol                      bohol.png                  bohol-bg.jpg
+Cebu                       cebu.png                   cebu-bg.jpg
+Biliran                    biliran.png                biliran-bg.jpg
+Eastern Samar              eastern-samar.png          eastern-samar-bg.jpg
+Leyte                      leyte.png                  leyte-bg.jpg
+Northern Samar             northern-samar.png         northern-samar-bg.jpg
+Samar                      samar.png                  samar-bg.jpg
+Southern Leyte             southern-leyte.png         southern-leyte-bg.jpg
+Zamboanga del Norte        zamboanga-del-norte.png    zamboanga-del-norte-bg.jpg
+Zamboanga del Sur          zamboanga-del-sur.png      zamboanga-del-sur-bg.jpg
+Zamboanga Sibugay          zamboanga-sibugay.png      zamboanga-sibugay-bg.jpg
+Bukidnon                   bukidnon.png               bukidnon-bg.jpg
+Camiguin                   camiguin.png               camiguin-bg.jpg
+Lanao del Norte            lanao-del-norte.png        lanao-del-norte-bg.jpg
+Misamis Occidental         misamis-occidental.png     misamis-occidental-bg.jpg
+Misamis Oriental           misamis-oriental.png       misamis-oriental-bg.jpg
+Davao de Oro               davao-de-oro.png           davao-de-oro-bg.jpg
+Davao del Norte            davao-del-norte.png        davao-del-norte-bg.jpg
+Davao del Sur              davao-del-sur.png          davao-del-sur-bg.jpg
+Davao Occidental           davao-occidental.png       davao-occidental-bg.jpg
+Davao Oriental             davao-oriental.png         davao-oriental-bg.jpg
+Cotabato                   cotabato.png               cotabato-bg.jpg
+Sarangani                  sarangani.png              sarangani-bg.jpg
+South Cotabato             south-cotabato.png         south-cotabato-bg.jpg
+Sultan Kudarat             sultan-kudarat.png         sultan-kudarat-bg.jpg
+Agusan del Norte           agusan-del-norte.png       agusan-del-norte-bg.jpg
+Agusan del Sur             agusan-del-sur.png         agusan-del-sur-bg.jpg
+Dinagat Islands            dinagat-islands.png        dinagat-islands-bg.jpg
+Surigao del Norte          surigao-del-norte.png      surigao-del-norte-bg.jpg
+Surigao del Sur            surigao-del-sur.png        surigao-del-sur-bg.jpg
+Abra                       abra.png                   abra-bg.jpg
+Apayao                     apayao.png                 apayao-bg.jpg
+Benguet                    benguet.png                benguet-bg.jpg
+Ifugao                     ifugao.png                 ifugao-bg.jpg
+Kalinga                    kalinga.png                kalinga-bg.jpg
+Mountain Province          mountain-province.png      mountain-province-bg.jpg
+Basilan                    basilan.png                basilan-bg.jpg
+Lanao del Sur              lanao-del-sur.png          lanao-del-sur-bg.jpg
+Maguindanao del Norte      maguindanao-del-norte.png  maguindanao-del-norte-bg.jpg
+Maguindanao del Sur        maguindanao-del-sur.png    maguindanao-del-sur-bg.jpg
+Sulu                       sulu.png                   sulu-bg.jpg
+Tawi-Tawi                  tawi-tawi.png              tawi-tawi-bg.jpg
