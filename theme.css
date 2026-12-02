@@ -181,3 +181,13 @@ a { color: var(--blue); }
 
 /* signed-out visitors on the login page only see the login box */
 .gate-locked .nav a:not(#acct) { display: none; }
+
+/* compact one-line footer */
+.site-footer .foot-line { display: flex; align-items: center; justify-content: space-between; gap: 10px 28px; flex-wrap: wrap; padding: 14px 24px; }
+.site-footer .foot-line .brand { font-size: 1.05rem; gap: 8px; color: #fff; }
+.site-footer .foot-line .brand-logo { width: 28px; height: 28px; }
+.site-footer nav { display: flex; gap: 4px 20px; flex-wrap: wrap; }
+.site-footer nav a { font-weight: 800; font-size: .92rem; color: #e5c36e; }
+.site-footer nav a:hover { color: #fff; }
+.site-footer .foot-note { margin: 0; font-size: .78rem; line-height: 1.35; color: #93a5c9; max-width: 44ch; }
+@media (max-width: 760px) { .site-footer .foot-line { flex-direction: column; text-align: center; padding: 16px 20px; } .site-footer nav { justify-content: center; } }

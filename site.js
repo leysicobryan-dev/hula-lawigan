@@ -30,10 +30,8 @@
     f.className = "site-footer";
     f.innerHTML =
       '<div class="banig" aria-hidden="true"></div>' +
-      '<div class="inner wrap"><div><a class="brand" href="index.html">' + mark + "<span>Hula-Lawigan</span></a>" +
-      '<p style="margin-top:14px;max-width:34ch">An educational game on the 82 provinces of the Philippines, for students and general readers.</p></div>' +
-      '<div><h4>Navigate</h4><ul><li><a href="play.html">Games</a></li><li><a href="provinces.html">Directory</a></li><li><a href="about.html">About Us</a></li><li><a href="community.html">Community</a></li></ul></div>' +
-      '<div><h4>Game modes</h4><ul><li><a href="play.html#seal-spotter">Picture Identification</a></li><li><a href="play.html#capital-quest">Capitals</a></li><li><a href="play.html#region-rush">Regions</a></li><li><a href="play.html#clue-detective">Heritage Clues</a></li><li><a href="play.html#island-sprint">Island Groups</a></li><li><a href="play.html#odd-one-out">Odd One Out</a></li><li><a href="play.html#geo-facts">Records and Numbers</a></li><li><a href="play.html#true-false">True or False</a></li><li><a href="play.html#mixed-bag">Mixed Challenge</a></li><li><a href="play.html#daily-dare">Daily Challenge</a></li></ul></div></div>' +
-      '<p class="small wrap">Entries are compiled from widely cited public references. For academic or official use, verify details against primary sources. Province names and regions reflect the administrative arrangement in force at the time of publication.</p>';
+      '<div class="foot-line wrap"><a class="brand" href="index.html">' + mark + "<span>Hula-Lawigan</span></a>" +
+      '<nav aria-label="Footer">' + links.map(function (l) { return '<a href="' + l[0] + '">' + l[1] + "</a>"; }).join("") + "</nav>" +
+      '<p class="foot-note">&copy; ' + new Date().getFullYear() + " Hula-Lawigan. Entries are compiled from public references. Please verify details for academic use.</p></div>";
   }
 })();
