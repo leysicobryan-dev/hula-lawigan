@@ -92,14 +92,14 @@
         if (r.error) { btn.disabled = false; m.textContent = "Could not post: " + r.error.message; } else posts(t);
       };
     }
-    var q = await B.client.from("posts").select("id,user_id,title,body,province,rating,created_at,profiles(nickname,avatar)").eq("kind", t).order("created_at", { ascending: false }).limit(50);
+    var q = await B.client.from("posts").select("id,user_id,title,body,province,rating,created_at,profiles!posts_user_id_fkey(nickname,avatar)").eq("kind", t).order("created_at", { ascending: false }).limit(50);
     var pl = document.getElementById("pl");
-    if (q.error) return (pl.textContent = "Posts could not be loaded.");
+    if (q.error) return (pl.textContent = "Posts could not be loaded. " + q.error.message);
     var ids = q.data.map(function (p) { return p.id; });
     if (ids.length) {
       var lq = await B.client.from("post_likes").select("post_id,user_id").in("post_id", ids);
       (lq.data || []).forEach(function (x) { var s = LIKES[x.post_id] || (LIKES[x.post_id] = { n: 0, mine: false }); s.n++; if (B.user && x.user_id === B.user.id) s.mine = true; });
-      var rq = await B.client.from("post_replies").select("id,post_id,user_id,body,created_at,profiles(nickname,avatar)").in("post_id", ids).order("created_at", { ascending: true });
+      var rq = await B.client.from("post_replies").select("id,post_id,user_id,body,created_at,profiles!post_replies_user_id_fkey(nickname,avatar)").in("post_id", ids).order("created_at", { ascending: true });
       (rq.data || []).forEach(function (x) { (REPL[x.post_id] = REPL[x.post_id] || []).push(x); });
       if (lq.error || rq.error) say("Likes and replies are not available yet. The site owner needs to run community-update.sql in Supabase.");
     }
@@ -128,7 +128,7 @@
 
     function card(id) { return pl.querySelector('article[data-post="' + id + '"]'); }
     async function reload(id) {
-      var r = await B.client.from("post_replies").select("id,post_id,user_id,body,created_at,profiles(nickname,avatar)").eq("post_id", id).order("created_at", { ascending: true });
+      var r = await B.client.from("post_replies").select("id,post_id,user_id,body,created_at,profiles!post_replies_user_id_fkey(nickname,avatar)").eq("post_id", id).order("created_at", { ascending: true });
       if (r.error) return say("Could not load replies: " + r.error.message);
       REPL[id] = r.data || [];
       var c = card(id); if (!c) return;
