@@ -62,7 +62,20 @@
     $("tryNum").textContent = round + 1;
     $("tryClue").textContent = q.prompt;
     $("trySeal").hidden = !q.seal;
-    if (q.seal) $("trySealImg").src = q.seal;
+    if (q.seal) {
+      var img = $("trySealImg");
+      img.src = q.seal;
+      /* show only the centre of the seal until the player answers (see SEAL_ZOOM in game.js) */
+      var clip = img.parentNode;
+      if (!clip.classList.contains("seal-clip")) {
+        clip = document.createElement("span"); clip.className = "seal-clip";
+        clip.style.cssText = "display:block;width:150px;height:150px;border-radius:50%;overflow:hidden;";
+        img.parentNode.insertBefore(clip, img); clip.appendChild(img);
+      }
+      img.style.objectFit = "cover";
+      img.style.transition = "none";
+      img.style.transform = "scale(" + ((q.prov && q.prov.slug === "sultan-kudarat") ? 1.8 : 1.6) + ")";
+    }
     $("tryResult").textContent = "";
     $("tryNext").hidden = true;
     var box = $("tryOpts"); box.innerHTML = "";
@@ -84,6 +97,7 @@
       if (q.options[j] === q.answer) b.classList.add("right"); else if (j === i) b.classList.add("wrong");
     });
     if (ok) { score++; H.sound.good(); } else { H.sound.bad(); }
+    if (q.seal) { var im = $("trySealImg"); void im.offsetWidth; im.style.transition = "transform .8s ease"; im.style.transform = "scale(1)"; }
     $("tryScore").textContent = score;
     var p = q.prov;
     $("tryResult").innerHTML = "<strong>" + (ok ? "Correct." : "Incorrect.") + "</strong>" + esc(p.n) + ", capital " + esc(p.c) + ", " + esc(p.r) + ".";

@@ -114,6 +114,26 @@
     $("progress").textContent = S.m.kind === "sprint" ? "Answered " + S.answered : "Question " + Math.min(S.i + 1, S.n) + " of " + S.n;
   }
 
+  /* Picture questions: the circle first shows only the centre of the seal (the lettering sits on the outer ring),
+     then zooms out to the full seal once the player answers. Change SEAL_ZOOM_DEFAULT for all seals,
+     or add an entry to SEAL_ZOOM for one province, e.g. { "abra": 1.8 }. Bigger number = more hidden. */
+  var SEAL_ZOOM_DEFAULT = 1.6;
+  var SEAL_ZOOM = { "sultan-kudarat": 1.8 };
+  function sealZoom(q) { return (q.prov && SEAL_ZOOM[q.prov.slug]) || SEAL_ZOOM_DEFAULT; }
+  function maskSealImg(img, z) {
+    img.style.transition = "none";
+    img.style.transformOrigin = "50% 50%";
+    img.style.transform = "scale(" + z + ")";
+    img.draggable = false;
+  }
+  function revealSealImg(img) {
+    if (!img) return;
+    void img.offsetWidth;
+    img.style.transition = "transform .8s ease";
+    img.style.transform = "scale(1)";
+    img.alt = "Full image of the province seal";
+  }
+
   function renderQuestion(q) {
     S.q = q; S.locked = false;
     $("kicker").textContent = q.kicker;
@@ -127,7 +147,10 @@
     $("sealWrap").hidden = !isPic;
     if (isPic) {
       var c = $("circle");
-      if (q.seal) { c.innerHTML = '<img alt="Circular image of a province, name hidden" src="' + esc(q.seal) + '">'; }
+      if (q.seal) {
+        c.innerHTML = '<img alt="Circular image of a province, name hidden" src="' + esc(q.seal) + '">';
+        maskSealImg(c.firstChild, sealZoom(q));
+      }
       else { c.innerHTML = H.placeholder(); }
       $("phNote").hidden = !!q.seal;
     }
@@ -174,6 +197,7 @@
       b.disabled = true;
       if (q.options[j] === q.answer) b.classList.add("right"); else if (j === idx) b.classList.add("wrong");
     });
+    if (q.type === "seal" && q.seal) revealSealImg($("circle").firstChild);
     var gain = 0;
     S.answered++;
     if (ok) {
