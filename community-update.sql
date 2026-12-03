@@ -37,3 +37,6 @@ create policy "delete own reply or reply on own post" on public.post_replies for
 
 grant select on public.post_likes, public.post_replies to anon, authenticated;
 grant insert, delete on public.post_likes, public.post_replies to authenticated;
+
+-- Make Supabase notice the new tables right away
+notify pgrst, 'reload schema';
